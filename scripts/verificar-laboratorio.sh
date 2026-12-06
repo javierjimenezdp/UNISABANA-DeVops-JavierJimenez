@@ -38,6 +38,10 @@ for report in sonar-compute sonar-quality-gate sonar-measures sonar-issues sonar
 done
 echo "Jenkins #$build: $result"
 if [[ $result != SUCCESS ]]; then
+  api "$job/$build/artifact/reports/cd/events.txt" > "$output/eventos-kubernetes.txt" 2>/dev/null ||
+    rm -f "$output/eventos-kubernetes.txt"
+  api "$job/$build/artifact/reports/cd/diagnostico.txt" > "$output/diagnostico-kubernetes.txt" 2>/dev/null ||
+    rm -f "$output/diagnostico-kubernetes.txt"
   tail -80 "$output/jenkins-consola.txt"
   exit 1
 fi

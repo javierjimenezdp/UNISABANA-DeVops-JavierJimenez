@@ -9,13 +9,24 @@ trap 'rm -f "$KUBECONFIG"' EXIT
 kind get kubeconfig --internal --name "$LAB" > "$KUBECONFIG"
 kind load docker-image --name "$LAB" "$LAB-web:$REVISION" "$LAB-services:$REVISION"
 helm lint deploy --set-string imageTag="$REVISION"
-if helm upgrade --install "$LAB" deploy --namespace "$LAB" --create-namespace \
-   --set-string imageTag="$REVISION" --atomic --wait --timeout 5m; then
-  helm status "$LAB" --namespace "$LAB" > reports/cd/helm.txt
-else
+helm upgrade --install "$LAB" deploy --namespace "$LAB" --create-namespace \
+  --set-string imageTag="$REVISION" --atomic --wait --timeout 3m &
+helm_pid=$!
+while kill -0 "$helm_pid" 2>/dev/null; do
+  if kubectl --namespace "$LAB" get pods -o name 2>/dev/null | grep -q '^pod/'; then
+    {
+      kubectl --namespace "$LAB" describe pods
+      kubectl --namespace "$LAB" logs -l "app.kubernetes.io/instance=$LAB" --all-containers --prefix --tail=15
+    } > reports/cd/diagnostico.txt 2>&1 || true
+  fi
+  sleep 5
+done
+if ! wait "$helm_pid"; then
   kubectl --namespace "$LAB" get events --sort-by=.metadata.creationTimestamp > reports/cd/events.txt || true
+  if [[ -s reports/cd/diagnostico.txt ]]; then tail -100 reports/cd/diagnostico.txt; fi
   exit 1
 fi
+helm status "$LAB" --namespace "$LAB" > reports/cd/helm.txt
 kubectl --namespace "$LAB" get deployments,pods,services,pvc -o wide | tee reports/cd/kubernetes.txt
 kubectl --namespace "$LAB" logs "job/$LAB-smoke" | tee reports/cd/smoke.txt
 printf '%s\n' "$REVISION" > reports/cd/revision.txt

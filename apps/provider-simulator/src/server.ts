@@ -38,6 +38,7 @@ export function createSimulator({
   const read = db.prepare(
     'SELECT reference, payload FROM accepted WHERE scope = ? AND key = ?',
   )
+  server.get('/health/live', async () => ({ status: 'live' }))
   server.get('/health/ready', async () => ({ status: 'ready' }))
   server.post('/provider/notifications', async (request, reply) => {
     const key = keySchema.safeParse(request.headers['idempotency-key'])

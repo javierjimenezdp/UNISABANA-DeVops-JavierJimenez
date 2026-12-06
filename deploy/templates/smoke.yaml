@@ -38,6 +38,8 @@ spec:
               const probes = [
                 ['http://web:8080/', async (response) => (await response.text()).includes('<div id="root">')],
                 ['http://web:8080/api/info', async (response) => (await response.json()).provider === 'http'],
+                ['http://api:4300/health/live', async () => true],
+                ['http://simulator:4301/health/live', async () => true],
                 ['http://simulator:4301/health/ready', async () => true],
               ]
               for (const [url, valid] of probes) {
