@@ -73,6 +73,17 @@ if (!(Test-Path -LiteralPath (Join-Path $local 'sonar-token'))) {
     $token = Invoke-RestMethod "$sonar/api/user_tokens/generate" -Method Post -Headers $adminHeaders -Body $newToken
     Write-LocalSecret 'sonar-token' $token.token
 }
+if (!(Test-Path -LiteralPath (Join-Path $local 'sonar-report-token'))) {
+    $reader = 'unisabana-lector'
+    $users = Invoke-RestMethod "$sonar/api/users/search?q=$reader" -Headers $adminHeaders
+    if (!($users.users | Where-Object { $_.login -eq $reader })) {
+        $newUser = @{ login = $reader; name = 'Lector de resultados'; password = New-LabPassword }
+        Invoke-RestMethod "$sonar/api/users/create" -Method Post -Headers $adminHeaders -Body $newUser | Out-Null
+    }
+    $newToken = @{ name = "$lab-reporte"; login = $reader; type = 'USER_TOKEN' }
+    $token = Invoke-RestMethod "$sonar/api/user_tokens/generate" -Method Post -Headers $adminHeaders -Body $newToken
+    Write-LocalSecret 'sonar-report-token' $token.token
+}
 if (!(Test-Path -LiteralPath (Join-Path $local 'jenkins-admin'))) {
     Write-LocalSecret 'jenkins-admin' (New-LabPassword)
 }

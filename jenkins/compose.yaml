@@ -17,12 +17,15 @@ services:
     secrets:
       - jenkins_password
       - sonar_token
+      - sonar_report_token
     networks: [kind]
 secrets:
   jenkins_password:
     file: ../.local/jenkins-admin
   sonar_token:
     file: ../.local/sonar-token
+  sonar_report_token:
+    file: ../.local/sonar-report-token
 volumes:
   jenkins-data:
 networks:

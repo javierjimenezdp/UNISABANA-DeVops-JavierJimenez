@@ -24,7 +24,10 @@ pipeline {
         }
         stage('SonarQube y Quality Gate') {
             steps {
-                withCredentials([string(credentialsId: 'unisabana-sonar-token', variable: 'SONAR_TOKEN')]) {
+                withCredentials([
+                    string(credentialsId: 'unisabana-sonar-token', variable: 'SONAR_TOKEN'),
+                    string(credentialsId: 'unisabana-sonar-reporte', variable: 'SONAR_REPORT_TOKEN')
+                ]) {
                     sh 'bash scripts/analizar-sonar.sh'
                 }
             }

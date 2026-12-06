@@ -32,9 +32,9 @@ jobs:
           docker compose -f jenkins/compose.yaml build > .local/evidencia/imagen-jenkins.txt 2>&1 &
           image=$!
           pwsh -File scripts/configurar-sonarqube.ps1
-          wait "$image"
+          wait "$image" || { tail -80 .local/evidencia/imagen-jenkins.txt; exit 1; }
           docker compose -f jenkins/compose.yaml up -d --no-build
-          wait "$monitoring"
+          wait "$monitoring" || { tail -80 .local/evidencia/instalacion-monitoreo.txt; exit 1; }
       - name: Ejecutar Jenkins y verificar el despliegue
         run: bash scripts/verificar-laboratorio.sh
       - name: Capturar Jenkins, Grafana y SonarQube
@@ -44,7 +44,8 @@ jobs:
           node scripts/capturar-laboratorio.mjs
       - name: Guardar las evidencias reales
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: UNISABANA-DeVops-JavierJimenez-evidencia
           path: .local/evidencia/
+          include-hidden-files: true

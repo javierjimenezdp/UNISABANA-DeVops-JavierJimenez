@@ -50,6 +50,8 @@ kubectl --kubeconfig .local/kubeconfig -n unisabana-monitoreo port-forward svc/u
 
 La [aplicación](http://127.0.0.1:4310) y el [dashboard](http://127.0.0.1:3000/d/unisabana-devops-javierjimenez) quedan accesibles desde el equipo del laboratorio. El usuario de Grafana es `admin` y la contraseña se obtiene del Secret `unisabana-monitoreo-grafana`, clave `admin-password`. Las dos reglas de la aplicación detectan réplicas no disponibles durante dos minutos y tres o más reinicios en diez minutos si la condición persiste por un minuto. Prometheus evalúa las reglas y Alertmanager recibe el estado. Grafana presenta el recuento de alertas activas. La configuración de laboratorio usa el receptor local del chart.
 
+La [verificación aislada](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/workflows/validar-entrega.yml) levanta esos mismos servicios en un runner temporal de GitHub. Invoca el job real de Jenkins y guarda los registros, las pruebas de Kubernetes y las capturas como artefacto de la ejecución. Al finalizar el runner se apaga. La modalidad local mantiene disponibles la aplicación y Grafana mientras Docker y los reenvíos sigan activos.
+
 ## Evidencia y reflexión
 
 El [índice de evidencias](evidencias/README.md) recoge las ejecuciones y las métricas. El [informe de seguridad](informe-seguridad.md) expone el alcance del análisis y las correcciones.

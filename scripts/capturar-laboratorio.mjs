@@ -30,7 +30,7 @@ try {
   await page.goto(jenkins + '/job/' + project + '/' + build + '/console')
   await page.getByText('Finished: SUCCESS', { exact: false }).first().waitFor()
   await page.screenshot({ path: output + '/jenkins-ci-cd.png' })
-  await page.getByText('Finished: SUCCESS', { exact: false }).first().scrollIntoViewIfNeeded()
+  await page.keyboard.press('End')
   await page.screenshot({ path: output + '/jenkins-resultado.png' })
 
   await page.goto(grafana + '/login')

@@ -37,7 +37,10 @@ for report in sonar-compute sonar-quality-gate sonar-measures sonar-issues sonar
   fi
 done
 echo "Jenkins #$build: $result"
-[[ $result == SUCCESS ]]
+if [[ $result != SUCCESS ]]; then
+  tail -80 "$output/jenkins-consola.txt"
+  exit 1
+fi
 
 kubectl --kubeconfig .local/kubeconfig -n "$lab" get deployments,pods,svc,pvc -o wide | tee "$output/kubernetes.txt"
 kubectl --kubeconfig .local/kubeconfig -n "$lab" logs "job/$lab-smoke" | tee "$output/smoke.txt"

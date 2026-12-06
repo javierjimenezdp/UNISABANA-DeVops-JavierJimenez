@@ -27,13 +27,18 @@ instance.setNumExecutors(1)
 
 def store = SystemCredentialsProvider.getInstance().getStore()
 def domain = Domain.global()
-def credential = new StringCredentialsImpl(CredentialsScope.GLOBAL, 'unisabana-sonar-token',
-    'Token del proyecto SonarQube', Secret.fromString(new File('/run/secrets/sonar_token').text.trim()))
-def current = store.getCredentials(domain).find { it.id == credential.id }
-if (current) {
-    store.updateCredentials(domain, current, credential)
-} else {
-    store.addCredentials(domain, credential)
+[
+    'unisabana-sonar-token': 'sonar_token',
+    'unisabana-sonar-reporte': 'sonar_report_token'
+].each { id, file ->
+    def credential = new StringCredentialsImpl(CredentialsScope.GLOBAL, id,
+        'SonarQube', Secret.fromString(new File('/run/secrets/' + file).text.trim()))
+    def current = store.getCredentials(domain).find { it.id == credential.id }
+    if (current) {
+        store.updateCredentials(domain, current, credential)
+    } else {
+        store.addCredentials(domain, credential)
+    }
 }
 
 def job = instance.getItem(project)

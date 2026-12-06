@@ -36,7 +36,7 @@ jobs:
         run: npm run test:api
       - name: Guardar cobertura
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: UNISABANA-DeVops-JavierJimenez-cobertura
           path: reports/ci/coverage/
@@ -70,7 +70,7 @@ jobs:
           npx --yes snyk@1.1305.0 test --all-projects --dev --fail-fast --severity-threshold=high --json-file-output=reports/security/snyk.json
       - name: Guardar informe
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: UNISABANA-DeVops-JavierJimenez-dependencias
           path: reports/security/
