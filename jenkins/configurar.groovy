@@ -4,21 +4,21 @@ import com.cloudbees.plugins.credentials.domains.Domain
 import hudson.plugins.git.GitSCM
 import hudson.security.FullControlOnceLoggedInAuthorizationStrategy
 import hudson.security.HudsonPrivateSecurityRealm
-import hudson.triggers.SCMTrigger
 import hudson.util.Secret
 import jenkins.model.Jenkins
 import org.jenkinsci.plugins.plaincredentials.impl.StringCredentialsImpl
 import org.jenkinsci.plugins.workflow.cps.CpsScmFlowDefinition
 import org.jenkinsci.plugins.workflow.job.WorkflowJob
-import org.jenkinsci.plugins.workflow.job.properties.PipelineTriggersJobProperty
 
 def instance = Jenkins.get()
 def project = 'UNISABANA-DeVops-JavierJimenez'
 def realm = instance.getSecurityRealm()
 if (!(realm instanceof HudsonPrivateSecurityRealm)) {
     realm = new HudsonPrivateSecurityRealm(false)
-    realm.createAccount('laboratorio', new File('/run/secrets/jenkins_password').text.trim())
     instance.setSecurityRealm(realm)
+}
+if (hudson.model.User.getById('laboratorio', false) == null) {
+    realm.createAccount('laboratorio', new File('/run/secrets/jenkins_password').text.trim())
 }
 def authorization = new FullControlOnceLoggedInAuthorizationStrategy()
 authorization.setAllowAnonymousRead(false)

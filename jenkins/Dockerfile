@@ -3,6 +3,7 @@ FROM node:24.18.0-bookworm-slim AS node
 FROM jenkins/jenkins:lts-jdk21
 USER root
 COPY --from=docker /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=docker /usr/local/libexec/docker/cli-plugins/docker-buildx /usr/local/libexec/docker/cli-plugins/docker-buildx
 COPY --from=node /usr/local/ /usr/local/
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl jq \

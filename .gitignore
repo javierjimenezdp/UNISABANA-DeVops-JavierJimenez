@@ -9,4 +9,6 @@ test-results/
 .scannerwork/
 .local-tools/
 .local/
+output/playwright/
+.playwright-cli/
 
