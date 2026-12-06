@@ -14,6 +14,8 @@ components:
     persistent: true
     env:
       APP_ENV: demo
+      API_PORT: "4300"
+      HOST: "0.0.0.0"
       LAB_MODE: "false"
       NOTIFICATION_PROVIDER: http
       NOTIFICATION_REPOSITORY: sqlite
@@ -31,6 +33,7 @@ components:
       - --experimental-transform-types
       - apps/provider-simulator/src/index.ts
     env:
+      HOST: "0.0.0.0"
       LAB_MODE: "false"
       SIMULATOR_PORT: "4301"
       SIMULATOR_DB: /opt/notifyqa/data/simulator.sqlite

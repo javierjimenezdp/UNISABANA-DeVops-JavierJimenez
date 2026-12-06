@@ -59,6 +59,7 @@ spec:
         app.kubernetes.io/instance: {{ $root.Release.Name }}
     spec:
       automountServiceAccountToken: false
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         seccompProfile:

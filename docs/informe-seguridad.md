@@ -20,6 +20,10 @@ El lockfile actualizado resolvió `@fastify/static` 11.0.0, `cross-spawn` 7.1.1,
 
 Jenkins ejecuta SonarQube sobre `apps` y `packages` e importa LCOV de las pruebas unitarias del núcleo. El Quality Gate condiciona el despliegue. Los JSON archivados por Jenkins informan su decisión, las métricas, los problemas abiertos y los Security Hotspots. Un hotspot requiere revisión contextual para determinar si representa un riesgo.
 
+El análisis de SonarQube Community Build 25.12 para la revisión `191359b` devolvió **Quality Gate OK**, **0 vulnerabilidades**, **0 errores de fiabilidad**, **19 observaciones de mantenibilidad** y **1 hotspot por revisar**. La cobertura que SonarQube calculó sobre todo el código analizado fue **31,1 %**. La cobertura de Vitest en CI corresponde al núcleo y tiene un alcance diferente. [Decisión del Quality Gate](evidencias/sonar-quality-gate.json) · [Métricas](evidencias/sonar-measures.json) · [Observaciones](evidencias/sonar-issues.json)
+
+El hotspot de probabilidad media está en la validación del correo del dominio. La comprobación de longitud se ejecuta después de la expresión regular. Se recomienda validar primero el límite de 254 caracteres, evaluar un analizador de formato de costo lineal y verificar entradas límite. La API aplica además un límite al cuerpo HTTP. Se recomienda extender la cobertura de SonarQube a los flujos de la API y del simulador, y simplificar las funciones con mayor complejidad señaladas en el informe. [Hotspot y ubicación](evidencias/sonar-hotspots.json)
+
 Snyk Open Source está integrado en GitHub Actions para el árbol de npm de aplicación y desarrollo. Su ejecución está pendiente de `SNYK_TOKEN`. El reporte de npm y la evidencia de SonarQube reflejan los resultados de sus propios controles.
 
 ## Seguimiento

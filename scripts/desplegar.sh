@@ -3,6 +3,7 @@ set -euo pipefail
 remote_sha=$(git ls-remote origin refs/heads/main | cut -f1)
 [[ $REVISION == "$remote_sha" ]] || { echo "main cambió: $remote_sha"; exit 1; }
 mkdir -p reports/cd
+rm -f reports/cd/{diagnostico,events,helm,kubernetes,revision,smoke}.txt
 KUBECONFIG=$(mktemp)
 export KUBECONFIG
 trap 'rm -f "$KUBECONFIG"' EXIT
