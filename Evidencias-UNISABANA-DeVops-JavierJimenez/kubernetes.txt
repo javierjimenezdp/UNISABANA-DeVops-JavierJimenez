@@ -1,0 +1,19 @@
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                             SELECTOR
+deployment.apps/api         1/1     1            1           21s   api          unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=api
+deployment.apps/simulator   1/1     1            1           21s   simulator    unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=simulator
+deployment.apps/web         1/1     1            1           21s   web          unisabana-devops-javierjimenez-web:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a        app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=web
+
+NAME                                             READY   STATUS      RESTARTS   AGE   IP            NODE                                           NOMINATED NODE   READINESS GATES
+pod/api-864895786-7qf9j                          1/1     Running     0          21s   10.244.0.16   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/simulator-658b49cf64-tnlsw                   1/1     Running     0          21s   10.244.0.15   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/unisabana-devops-javierjimenez-smoke-95vls   0/1     Completed   0          13s   10.244.0.17   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/web-7fdbcd9457-d6dds                         1/1     Running     0          21s   10.244.0.12   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/api         ClusterIP   10.96.226.190   <none>        4300/TCP   21s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=api
+service/simulator   ClusterIP   10.96.49.199    <none>        4301/TCP   21s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=simulator
+service/web         ClusterIP   10.96.125.86    <none>        8080/TCP   21s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=web
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/api-data         Bound    pvc-eab56288-100a-4234-92e2-e2e12a8f878e   256Mi      RWO            standard       <unset>                 21s   Filesystem
+persistentvolumeclaim/simulator-data   Bound    pvc-57192b4f-5f79-4c98-9659-4b16b85aa0f8   256Mi      RWO            standard       <unset>                 21s   Filesystem

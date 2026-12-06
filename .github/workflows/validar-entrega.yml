@@ -35,13 +35,18 @@ jobs:
           wait "$image" || { tail -80 .local/evidencia/imagen-jenkins.txt; exit 1; }
           docker compose -f jenkins/compose.yaml up -d --no-build
           wait "$monitoring" || { tail -80 .local/evidencia/instalacion-monitoreo.txt; exit 1; }
-      - name: Ejecutar Jenkins y verificar el despliegue
-        run: bash scripts/verificar-laboratorio.sh
-      - name: Capturar Jenkins y Grafana
+      - name: Preparar el navegador para las capturas
         run: |
           npm ci --no-audit
           npm exec -- playwright install chromium
+      - name: Ejecutar Jenkins y verificar el despliegue
+        env:
+          CAPTURAR_JENKINS_EN_EJECUCION: 'true'
+        run: bash scripts/verificar-laboratorio.sh
+      - name: Capturar Jenkins y Grafana
+        run: |
           node scripts/capturar-laboratorio.mjs
+          test -s .local/evidencia/jenkins-en-ejecucion.png
       - name: Guardar las evidencias reales
         if: always()
         uses: actions/upload-artifact@v7

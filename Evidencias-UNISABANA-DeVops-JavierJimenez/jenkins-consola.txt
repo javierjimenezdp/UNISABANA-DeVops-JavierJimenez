@@ -1,0 +1,516 @@
+Started by user laboratorio
+Obtained Jenkinsfile from git https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-06T20:54:34.165Z] Timeout set to expire in 45 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Confirmar CI en GitHub Actions)
+[Pipeline] checkout
+[2026-12-06T20:54:34.330Z] Selected Git installation does not exist. Using Default
+[2026-12-06T20:54:34.330Z] The recommended git tool is: NONE
+[2026-12-06T20:54:34.330Z] No credentials specified
+[2026-12-06T20:54:34.331Z] Cloning the remote Git repository
+[2026-12-06T20:54:34.332Z] Cloning repository https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez.git
+[2026-12-06T20:54:34.332Z]  > git init /var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez # timeout=10
+[2026-12-06T20:54:34.340Z] Fetching upstream changes from https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez.git
+[2026-12-06T20:54:34.340Z]  > git --version # timeout=10
+[2026-12-06T20:54:34.344Z]  > git --version # 'git version 2.47.3'
+[2026-12-06T20:54:34.344Z]  > git fetch --tags --force --progress -- https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-06T20:54:34.713Z]  > git config remote.origin.url https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez.git # timeout=10
+[2026-12-06T20:54:34.718Z]  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-06T20:54:34.724Z] Avoid second fetch
+[2026-12-06T20:54:34.726Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-06T20:54:34.731Z] Checking out Revision b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a (refs/remotes/origin/main)
+[2026-12-06T20:54:34.732Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-06T20:54:34.737Z]  > git checkout -f b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a # timeout=10
+[2026-12-06T20:54:34.756Z] Commit message: "Registrar el intento exitoso de la prueba de humo"
+[2026-12-06T20:54:34.758Z] First time build. Skipping changelog.
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-06T20:54:35.109Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] sh
+[2026-12-06T20:54:35.455Z] + bash scripts/verificar-ci.sh
+[2026-12-06T20:54:36.007Z] CI de b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a: success (https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47700230886)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube y Quality Gate)
+[Pipeline] withCredentials
+[2026-12-06T20:54:36.105Z] Masking supported pattern matches of $SONAR_TOKEN or $SONAR_REPORT_TOKEN
+[Pipeline] {
+[Pipeline] sh
+[2026-12-06T20:54:36.380Z] + bash scripts/analizar-sonar.sh
+[2026-12-06T20:54:40.505Z] npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+[2026-12-06T20:54:40.505Z]
+[2026-12-06T20:54:40.505Z] added 290 packages in 4s
+[2026-12-06T20:54:40.505Z]
+[2026-12-06T20:54:40.505Z] 90 packages are looking for funding
+[2026-12-06T20:54:40.505Z]   run `npm fund` for details
+[2026-12-06T20:54:40.505Z] npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+[2026-12-06T20:54:40.505Z] npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+[2026-12-06T20:54:40.505Z] npm warn allow-scripts
+[2026-12-06T20:54:40.505Z] npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+[2026-12-06T20:54:41.417Z]
+[2026-12-06T20:54:41.417Z] [1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez[39m
+[2026-12-06T20:54:41.417Z]       [2mCoverage enabled with [22m[33mv8[39m
+[2026-12-06T20:54:41.417Z]
+[2026-12-06T20:54:41.668Z]  [32m✓[39m tests/unit/notification.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+[2026-12-06T20:54:41.668Z]
+[2026-12-06T20:54:41.668Z] [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2026-12-06T20:54:41.668Z] [2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2026-12-06T20:54:41.668Z] [2m   Start at [22m 20:54:41
+[2026-12-06T20:54:41.668Z] [2m   Duration [22m 280ms[2m (transform 71ms, setup 0ms, import 93ms, tests 23ms, environment 0ms)[22m
+[2026-12-06T20:54:41.668Z]
+[2026-12-06T20:54:41.668Z] [34m % [39m[2mCoverage report from [22m[33mv8[39m
+[2026-12-06T20:54:41.668Z] ------------------|---------|----------|---------|---------|-------------------
+[2026-12-06T20:54:41.668Z] File              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+[2026-12-06T20:54:41.668Z] ------------------|---------|----------|---------|---------|-------------------
+[2026-12-06T20:54:41.668Z] All files         |   97.53 |    96.34 |     100 |    97.4 |
+[2026-12-06T20:54:41.668Z]  application      |   96.92 |    94.91 |     100 |   96.77 |
+[2026-12-06T20:54:41.668Z]   ports.ts        |       0 |        0 |       0 |       0 |
+[2026-12-06T20:54:41.668Z]   service.ts      |   96.92 |    94.91 |     100 |   96.77 | 57,182
+[2026-12-06T20:54:41.669Z]  domain           |     100 |      100 |     100 |     100 |
+[2026-12-06T20:54:41.669Z]   notification.ts |     100 |      100 |     100 |     100 |
+[2026-12-06T20:54:41.669Z] ------------------|---------|----------|---------|---------|-------------------
+[2026-12-06T20:54:41.669Z] Unable to find image 'sonarsource/sonar-scanner-cli:11.5.0.2154_7.3.0' locally
+[2026-12-06T20:54:41.919Z] 11.5.0.2154_7.3.0: Pulling from sonarsource/sonar-scanner-cli
+[2026-12-06T20:54:41.919Z] fbd59a98b07e: Pulling fs layer
+[2026-12-06T20:54:41.919Z] 066436e61e3d: Pulling fs layer
+[2026-12-06T20:54:41.919Z] e3466aa7efce: Pulling fs layer
+[2026-12-06T20:54:41.920Z] 0ce9956f9117: Pulling fs layer
+[2026-12-06T20:54:41.920Z] 5328688de224: Pulling fs layer
+[2026-12-06T20:54:41.920Z] 4f4fb700ef54: Pulling fs layer
+[2026-12-06T20:54:41.920Z] 0ce9956f9117: Waiting
+[2026-12-06T20:54:41.920Z] 5328688de224: Waiting
+[2026-12-06T20:54:41.920Z] 4f4fb700ef54: Waiting
+[2026-12-06T20:54:42.170Z] e3466aa7efce: Verifying Checksum
+[2026-12-06T20:54:42.171Z] e3466aa7efce: Download complete
+[2026-12-06T20:54:42.421Z] fbd59a98b07e: Verifying Checksum
+[2026-12-06T20:54:42.421Z] fbd59a98b07e: Download complete
+[2026-12-06T20:54:42.421Z] 5328688de224: Download complete
+[2026-12-06T20:54:42.672Z] 4f4fb700ef54: Verifying Checksum
+[2026-12-06T20:54:42.672Z] 4f4fb700ef54: Download complete
+[2026-12-06T20:54:42.672Z] 066436e61e3d: Verifying Checksum
+[2026-12-06T20:54:42.672Z] 066436e61e3d: Download complete
+[2026-12-06T20:54:43.224Z] 0ce9956f9117: Verifying Checksum
+[2026-12-06T20:54:43.224Z] 0ce9956f9117: Download complete
+[2026-12-06T20:54:45.087Z] fbd59a98b07e: Pull complete
+[2026-12-06T20:54:48.316Z] 066436e61e3d: Pull complete
+[2026-12-06T20:54:48.316Z] e3466aa7efce: Pull complete
+[2026-12-06T20:54:53.513Z] 0ce9956f9117: Pull complete
+[2026-12-06T20:54:53.513Z] 5328688de224: Pull complete
+[2026-12-06T20:54:53.513Z] 4f4fb700ef54: Pull complete
+[2026-12-06T20:54:53.513Z] Digest: sha256:46341f2c2dc560381414e90347885f5cddc716db080adcbafc1cac13e1473094
+[2026-12-06T20:54:53.513Z] Status: Downloaded newer image for sonarsource/sonar-scanner-cli:11.5.0.2154_7.3.0
+[2026-12-06T20:54:54.066Z] 20:54:53.773 INFO  Scanner configuration file: /opt/sonar-scanner/conf/sonar-scanner.properties
+[2026-12-06T20:54:54.066Z] 20:54:53.776 INFO  Project root configuration file: /var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez/sonar-project.properties
+[2026-12-06T20:54:54.066Z] 20:54:53.790 INFO  SonarScanner CLI 7.3.0.5189
+[2026-12-06T20:54:54.066Z] 20:54:53.792 INFO  Linux 7.0.0-1020-azure amd64
+[2026-12-06T20:54:54.981Z] 20:54:54.755 INFO  Communicating with SonarQube Community Build 25.12.0.117093
+[2026-12-06T20:54:54.981Z] 20:54:54.757 INFO  JRE provisioning: os[linux], arch[x86_64]
+[2026-12-06T20:54:57.466Z] 20:54:56.913 INFO  Starting SonarScanner Engine...
+[2026-12-06T20:54:57.466Z] 20:54:56.914 INFO  Java 21.0.9 Eclipse Adoptium (64-bit)
+[2026-12-06T20:54:58.378Z] 20:54:58.049 INFO  Load global settings
+[2026-12-06T20:54:58.378Z] 20:54:58.178 INFO  Load global settings (done) | time=129ms
+[2026-12-06T20:54:58.378Z] 20:54:58.181 INFO  Server id: 147B411E-AaJNIfSe3uyku5TaZMDQ
+[2026-12-06T20:54:58.379Z] 20:54:58.194 INFO  Loading required plugins
+[2026-12-06T20:54:58.379Z] 20:54:58.194 INFO  Load plugins index
+[2026-12-06T20:54:58.379Z] 20:54:58.222 INFO  Load plugins index (done) | time=27ms
+[2026-12-06T20:54:58.379Z] 20:54:58.222 INFO  Load/download plugins
+[2026-12-06T20:54:58.629Z] 20:54:58.614 INFO  Load/download plugins (done) | time=392ms
+[2026-12-06T20:54:58.880Z] 20:54:58.871 INFO  Process project properties
+[2026-12-06T20:54:59.131Z] 20:54:58.883 INFO  Process project properties (done) | time=14ms
+[2026-12-06T20:54:59.131Z] 20:54:58.897 INFO  Project key: UNISABANA-DeVops-JavierJimenez
+[2026-12-06T20:54:59.131Z] 20:54:58.900 INFO  Base dir: /var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez
+[2026-12-06T20:54:59.131Z] 20:54:58.901 INFO  Working dir: /tmp/.scannerwork
+[2026-12-06T20:54:59.131Z] 20:54:58.920 INFO  Load project settings for component key: 'UNISABANA-DeVops-JavierJimenez'
+[2026-12-06T20:54:59.131Z] 20:54:58.949 INFO  Load project settings for component key: 'UNISABANA-DeVops-JavierJimenez' (done) | time=29ms
+[2026-12-06T20:54:59.131Z] 20:54:59.002 INFO  Load quality profiles
+[2026-12-06T20:54:59.131Z] 20:54:59.110 INFO  Load quality profiles (done) | time=108ms
+[2026-12-06T20:54:59.382Z] 20:54:59.193 INFO  Load active rules
+[2026-12-06T20:54:59.933Z] 20:54:59.764 INFO  Load active rules (done) | time=570ms
+[2026-12-06T20:54:59.933Z] 20:54:59.771 INFO  Load analysis cache
+[2026-12-06T20:54:59.933Z] 20:54:59.788 INFO  Load analysis cache (404) | time=15ms
+[2026-12-06T20:54:59.933Z] 20:54:59.871 INFO  Preprocessing files...
+[2026-12-06T20:55:00.486Z] 20:55:00.196 INFO  4 languages detected in 38 preprocessed files (done) | time=326ms
+[2026-12-06T20:55:00.486Z] 20:55:00.198 INFO  0 files ignored because of inclusion/exclusion patterns
+[2026-12-06T20:55:00.486Z] 20:55:00.199 INFO  0 files ignored because of scm ignore settings
+[2026-12-06T20:55:00.486Z] 20:55:00.200 INFO  Loading plugins for detected languages
+[2026-12-06T20:55:00.486Z] 20:55:00.201 INFO  Load/download plugins
+[2026-12-06T20:55:01.037Z] 20:55:00.930 INFO  Load/download plugins (done) | time=731ms
+[2026-12-06T20:55:01.288Z] 20:55:01.106 INFO  Load project repositories
+[2026-12-06T20:55:01.288Z] 20:55:01.240 INFO  Load project repositories (done) | time=134ms
+[2026-12-06T20:55:01.288Z] 20:55:01.263 INFO  Indexing files...
+[2026-12-06T20:55:01.288Z] 20:55:01.265 INFO  Project configuration:
+[2026-12-06T20:55:01.288Z] 20:55:01.266 INFO    Excluded sources: **/dist/**, **/node_modules/**
+[2026-12-06T20:55:01.288Z] 20:55:01.278 INFO  38 files indexed (done) | time=14ms
+[2026-12-06T20:55:01.288Z] 20:55:01.281 INFO  Quality profile for css: Sonar way
+[2026-12-06T20:55:01.288Z] 20:55:01.281 INFO  Quality profile for json: Sonar way
+[2026-12-06T20:55:01.288Z] 20:55:01.281 INFO  Quality profile for ts: Sonar way
+[2026-12-06T20:55:01.288Z] 20:55:01.282 INFO  Quality profile for web: Sonar way
+[2026-12-06T20:55:01.288Z] 20:55:01.282 INFO  ------------- Run sensors on module UNISABANA-DeVops-JavierJimenez
+[2026-12-06T20:55:01.541Z] 20:55:01.312 INFO  Load metrics repository
+[2026-12-06T20:55:01.541Z] 20:55:01.346 INFO  Load metrics repository (done) | time=34ms
+[2026-12-06T20:55:01.793Z] 20:55:01.652 INFO  Reflections took 87 ms to scan 1 urls, producing 24 keys and 257 values
+[2026-12-06T20:55:02.044Z] 20:55:01.817 INFO  Sensor IaC CloudFormation Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.831 INFO  There are no files to be analyzed for the CloudFormation language
+[2026-12-06T20:55:02.044Z] 20:55:01.831 INFO  Sensor IaC CloudFormation Sensor [iac] (done) | time=14ms
+[2026-12-06T20:55:02.044Z] 20:55:01.831 INFO  Sensor IaC cfn-lint report Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.834 INFO  Sensor IaC cfn-lint report Sensor [iac] (done) | time=1ms
+[2026-12-06T20:55:02.044Z] 20:55:01.835 INFO  Sensor IaC hadolint report Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.835 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+[2026-12-06T20:55:02.044Z] 20:55:01.836 INFO  Sensor IaC Azure Resource Manager Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.838 INFO  There are no files to be analyzed for the Azure Resource Manager language
+[2026-12-06T20:55:02.044Z] 20:55:01.839 INFO  Sensor IaC Azure Resource Manager Sensor [iac] (done) | time=2ms
+[2026-12-06T20:55:02.044Z] 20:55:01.839 INFO  Sensor Java Config Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.840 INFO  There are no files to be analyzed for the Java language
+[2026-12-06T20:55:02.044Z] 20:55:01.840 INFO  Sensor Java Config Sensor [iac] (done) | time=3ms
+[2026-12-06T20:55:02.044Z] 20:55:01.841 INFO  Sensor IaC Docker Sensor [iac]
+[2026-12-06T20:55:02.044Z] 20:55:01.841 INFO  There are no files to be analyzed for the Docker language
+[2026-12-06T20:55:02.044Z] 20:55:01.842 INFO  Sensor IaC Docker Sensor [iac] (done) | time=0ms
+[2026-12-06T20:55:02.044Z] 20:55:01.844 INFO  Sensor HTML [web]
+[2026-12-06T20:55:02.044Z] 20:55:01.898 INFO  Sensor HTML [web] (done) | time=58ms
+[2026-12-06T20:55:02.044Z] 20:55:01.898 INFO  Sensor JavaScript/TypeScript analysis [javascript]
+[2026-12-06T20:55:02.295Z] 20:55:02.164 INFO  Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+[2026-12-06T20:55:02.295Z] 20:55:02.164 INFO  Deploy location /tmp/sonar/js/node-runtime, tagetRuntime: /tmp/sonar/js/node-runtime/node,  version: /tmp/sonar/js/node-runtime/version.txt
+[2026-12-06T20:55:05.524Z] 20:55:05.148 INFO  Using embedded Node.js runtime.
+[2026-12-06T20:55:05.524Z] 20:55:05.149 INFO  Using Node.js executable: '/tmp/sonar/js/node-runtime/node'.
+[2026-12-06T20:55:07.386Z] 20:55:06.866 ERROR [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[2026-12-06T20:55:07.386Z] 20:55:07.103 INFO  Memory configuration: OS (15983 MB), Node.js (4288 MB).
+[2026-12-06T20:55:07.386Z] 20:55:07.179 INFO  WebSocket client connected on /ws
+[2026-12-06T20:55:07.386Z] 20:55:07.182 INFO  Plugin version: [11.7.1.36988]
+[2026-12-06T20:55:09.249Z] 20:55:08.801 ERROR [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[2026-12-06T20:55:14.446Z] 20:55:14.133 INFO  Found 1 tsconfig.json file(s): [/var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez/tsconfig.json]
+[2026-12-06T20:55:14.446Z] 20:55:14.137 INFO  28 source files to be analyzed
+[2026-12-06T20:55:14.446Z] 20:55:14.137 INFO  Creating TypeScript program
+[2026-12-06T20:55:14.446Z] 20:55:14.137 INFO  TypeScript(5.9.3) configuration file /var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez/tsconfig.json
+[2026-12-06T20:55:14.446Z] 20:55:14.137 INFO  Found 2 file(s) not part of any tsconfig.json: they will be analyzed without type information
+[2026-12-06T20:55:14.446Z] 20:55:14.138 INFO  28/28 source files have been analyzed
+[2026-12-06T20:55:14.446Z] 20:55:14.138 INFO  Hit the cache for 0 out of 28
+[2026-12-06T20:55:14.446Z] 20:55:14.138 INFO  Miss the cache for 28 out of 28: ANALYSIS_MODE_INELIGIBLE [28/28]
+[2026-12-06T20:55:14.446Z] 20:55:14.138 INFO  Sensor JavaScript/TypeScript analysis [javascript] (done) | time=12241ms
+[2026-12-06T20:55:14.446Z] 20:55:14.138 INFO  Sensor JavaScript inside HTML analysis [javascript]
+[2026-12-06T20:55:14.446Z] 20:55:14.150 INFO  1 source file to be analyzed
+[2026-12-06T20:55:14.446Z] 20:55:14.205 INFO  1/1 source file has been analyzed
+[2026-12-06T20:55:14.446Z] 20:55:14.208 INFO  Hit the cache for 0 out of 1
+[2026-12-06T20:55:14.446Z] 20:55:14.208 INFO  Miss the cache for 1 out of 1: ANALYSIS_MODE_INELIGIBLE [1/1]
+[2026-12-06T20:55:14.446Z] 20:55:14.209 INFO  Sensor JavaScript inside HTML analysis [javascript] (done) | time=68ms
+[2026-12-06T20:55:14.447Z] 20:55:14.210 INFO  Sensor CSS Rules [javascript]
+[2026-12-06T20:55:14.447Z] 20:55:14.218 INFO  2 source files to be analyzed
+[2026-12-06T20:55:14.447Z] 20:55:14.354 INFO  2/2 source files have been analyzed
+[2026-12-06T20:55:14.447Z] 20:55:14.357 INFO  Hit the cache for 0 out of 0
+[2026-12-06T20:55:14.447Z] 20:55:14.358 INFO  Miss the cache for 0 out of 0
+[2026-12-06T20:55:14.447Z] 20:55:14.359 INFO  Sensor CSS Rules [javascript] (done) | time=150ms
+[2026-12-06T20:55:14.447Z] 20:55:14.360 INFO  Sensor JavaScript/TypeScript Coverage [javascript]
+[2026-12-06T20:55:14.447Z] 20:55:14.360 INFO  Analysing [/var/jenkins_home/workspace/UNISABANA-DeVops-JavierJimenez/reports/ci/coverage/lcov.info]
+[2026-12-06T20:55:14.447Z] 20:55:14.372 INFO  Sensor JavaScript/TypeScript Coverage [javascript] (done) | time=12ms
+[2026-12-06T20:55:14.447Z] 20:55:14.372 INFO  Sensor CSS Metrics [javascript]
+[2026-12-06T20:55:14.447Z] 20:55:14.406 INFO  Sensor CSS Metrics [javascript] (done) | time=36ms
+[2026-12-06T20:55:14.447Z] 20:55:14.407 INFO  Sensor TextAndSecretsSensor [text]
+[2026-12-06T20:55:14.447Z] 20:55:14.416 INFO  Available processors: 4
+[2026-12-06T20:55:14.447Z] 20:55:14.417 INFO  Using 4 threads for analysis.
+[2026-12-06T20:55:14.998Z] 20:55:14.727 INFO  Start fetching files for the text and secrets analysis
+[2026-12-06T20:55:14.998Z] 20:55:14.733 INFO  Using Git CLI to retrieve untracked files
+[2026-12-06T20:55:14.998Z] 20:55:14.756 INFO  Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[2026-12-06T20:55:14.998Z] 20:55:14.759 INFO  Starting the text and secrets analysis
+[2026-12-06T20:55:14.998Z] 20:55:14.760 INFO  38 source files to be analyzed for the text and secrets analysis
+[2026-12-06T20:55:14.998Z] 20:55:14.813 INFO  38/38 source files have been analyzed for the text and secrets analysis
+[2026-12-06T20:55:14.998Z] 20:55:14.815 INFO  Sensor TextAndSecretsSensor [text] (done) | time=409ms
+[2026-12-06T20:55:14.998Z] 20:55:14.819 INFO  ------------- Run sensors on project
+[2026-12-06T20:55:14.998Z] 20:55:14.957 INFO  Sensor Zero Coverage Sensor
+[2026-12-06T20:55:14.998Z] 20:55:14.964 INFO  Sensor Zero Coverage Sensor (done) | time=8ms
+[2026-12-06T20:55:14.998Z] 20:55:14.966 INFO  ------------- Gather SCA dependencies on project
+[2026-12-06T20:55:14.998Z] 20:55:14.969 INFO  Dependency analysis skipped
+[2026-12-06T20:55:14.998Z] 20:55:14.973 INFO  SCM Publisher SCM provider for this project is: git
+[2026-12-06T20:55:14.998Z] 20:55:14.977 INFO  SCM Publisher 30 source files to be analyzed
+[2026-12-06T20:55:15.910Z] 20:55:15.623 INFO  SCM Publisher 30/30 source files have been analyzed (done) | time=646ms
+[2026-12-06T20:55:15.910Z] 20:55:15.631 INFO  CPD Executor 3 files had no CPD blocks
+[2026-12-06T20:55:15.910Z] 20:55:15.631 INFO  CPD Executor Calculating CPD for 15 files
+[2026-12-06T20:55:15.910Z] 20:55:15.644 INFO  CPD Executor CPD calculation finished (done) | time=14ms
+[2026-12-06T20:55:15.910Z] 20:55:15.648 INFO  SCM revision ID 'b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a'
+[2026-12-06T20:55:15.910Z] 20:55:15.769 INFO  Analysis report generated in 113ms, dir size=543.7 kB
+[2026-12-06T20:55:15.910Z] 20:55:15.869 INFO  Analysis report compressed in 100ms, zip size=200.6 kB
+[2026-12-06T20:55:16.160Z] 20:55:15.932 INFO  Analysis report uploaded in 63ms
+[2026-12-06T20:55:16.160Z] 20:55:15.934 INFO  ------------- Check Quality Gate status
+[2026-12-06T20:55:16.161Z] 20:55:15.935 INFO  Waiting for the analysis report to be processed (max 300s)
+[2026-12-06T20:55:26.041Z] 20:55:26.032 INFO  QUALITY GATE STATUS: PASSED - View details on http://unisabana-devops-javierjimenez-sonarqube:9000/dashboard?id=UNISABANA-DeVops-JavierJimenez
+[2026-12-06T20:55:26.292Z] 20:55:26.230 INFO  Analysis total time: 27.567 s
+[2026-12-06T20:55:26.292Z] 20:55:26.230 INFO  SonarScanner Engine completed successfully
+[2026-12-06T20:55:26.843Z] 20:55:26.581 INFO  EXECUTION SUCCESS
+[2026-12-06T20:55:26.843Z] 20:55:26.582 INFO  Total time: 32.812s
+[2026-12-06T20:55:27.394Z] Quality Gate: OK
+[2026-12-06T20:55:27.394Z] coverage: 31.1
+[2026-12-06T20:55:27.394Z] bugs: 0
+[2026-12-06T20:55:27.394Z] code_smells: 19
+[2026-12-06T20:55:27.394Z] duplicated_lines_density: 0.0
+[2026-12-06T20:55:27.394Z] vulnerabilities: 0
+[2026-12-06T20:55:27.394Z] security_hotspots: 1
+[Pipeline] }
+[Pipeline] // withCredentials
+Post stage
+[Pipeline] archiveArtifacts
+[2026-12-06T20:55:27.591Z] Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Construir imágenes)
+[Pipeline] sh
+[2026-12-06T20:55:28.055Z] + set -eu
+[2026-12-06T20:55:28.055Z] + docker build -f Dockerfile.web -t unisabana-devops-javierjimenez-web:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a .
+[2026-12-06T20:55:28.306Z] #0 building with "default" instance using docker driver
+[2026-12-06T20:55:28.306Z]
+[2026-12-06T20:55:28.306Z] #1 [internal] load build definition from Dockerfile.web
+[2026-12-06T20:55:28.306Z] #1 transferring dockerfile: 455B done
+[2026-12-06T20:55:28.306Z] #1 DONE 0.0s
+[2026-12-06T20:55:28.306Z]
+[2026-12-06T20:55:28.306Z] #2 [internal] load metadata for docker.io/library/node:24.18.0-bookworm-slim
+[2026-12-06T20:55:28.556Z] #2 DONE 0.2s
+[2026-12-06T20:55:28.556Z]
+[2026-12-06T20:55:28.556Z] #3 [internal] load metadata for docker.io/library/nginx:1.30.0-alpine
+[2026-12-06T20:55:28.807Z] #3 DONE 0.5s
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #4 [internal] load .dockerignore
+[2026-12-06T20:55:28.807Z] #4 transferring context: 160B done
+[2026-12-06T20:55:28.807Z] #4 DONE 0.0s
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #5 [build 1/4] FROM docker.io/library/node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d
+[2026-12-06T20:55:28.807Z] #5 CACHED
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #6 [build 2/4] WORKDIR /opt/notifyqa
+[2026-12-06T20:55:28.807Z] #6 DONE 0.0s
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #7 [internal] load build context
+[2026-12-06T20:55:28.807Z] #7 transferring context: 324.77kB 0.0s done
+[2026-12-06T20:55:28.807Z] #7 DONE 0.0s
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #8 [build 3/4] COPY . .
+[2026-12-06T20:55:28.807Z] #8 DONE 0.0s
+[2026-12-06T20:55:28.807Z]
+[2026-12-06T20:55:28.807Z] #9 [stage-1 1/4] FROM docker.io/library/nginx:1.30.0-alpine@sha256:0272e4604ed93c1792f03695a033a6e8546840f86e0de20a884bb17d2c924883
+[2026-12-06T20:55:28.807Z] #9 resolve docker.io/library/nginx:1.30.0-alpine@sha256:0272e4604ed93c1792f03695a033a6e8546840f86e0de20a884bb17d2c924883 done
+[2026-12-06T20:55:28.807Z] #9 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb
+[2026-12-06T20:55:28.807Z] #9 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.1s done
+[2026-12-06T20:55:28.807Z] #9 sha256:c57f9500efd55884217ce5c4eff9d51c96b86fdbb2c2c8d9472573e52f33225b 627B / 627B 0.0s done
+[2026-12-06T20:55:28.807Z] #9 sha256:15c316802cf5c3cf4320e85a73f67b903364a6cc459445769d294c3c7cdf5007 955B / 955B 0.1s done
+[2026-12-06T20:55:28.807Z] #9 sha256:294d7581acec76bb5afaf68b7492deefd69065dd564ee81f5ffda7cbda699a70 0B / 403B 0.1s
+[2026-12-06T20:55:28.807Z] #9 sha256:0272e4604ed93c1792f03695a033a6e8546840f86e0de20a884bb17d2c924883 10.32kB / 10.32kB done
+[2026-12-06T20:55:28.807Z] #9 sha256:e544ba68e68ddbcdff106010fa82f4ab30378899e78d4ff7aadf4ef5a7c65091 2.49kB / 2.49kB done
+[2026-12-06T20:55:28.807Z] #9 sha256:ad05a90bca027d1782da78c79e36b75aae3a5f052588c3623d6bf8f61b805667 12.30kB / 12.30kB done
+[2026-12-06T20:55:28.807Z] #9 sha256:7f175ecb4aec16f58caab168a3b44751c86cba01f05e4cc66b618a8fe3e6f7c7 1.05MB / 1.87MB 0.1s
+[2026-12-06T20:55:29.058Z] #9 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.1s done
+[2026-12-06T20:55:29.058Z] #9 sha256:294d7581acec76bb5afaf68b7492deefd69065dd564ee81f5ffda7cbda699a70 403B / 403B 0.1s done
+[2026-12-06T20:55:29.058Z] #9 sha256:7f175ecb4aec16f58caab168a3b44751c86cba01f05e4cc66b618a8fe3e6f7c7 1.87MB / 1.87MB 0.1s done
+[2026-12-06T20:55:29.058Z] #9 sha256:b087412f0732e4526aeca7fed15f7dfc458e114e9ac81705390f52119d85b943 1.21kB / 1.21kB 0.1s done
+[2026-12-06T20:55:29.058Z] #9 sha256:409c3fbf3b04f3111c7cc04c594031e36bedff3a262da6628eed92e15621cf2c 1.40kB / 1.40kB 0.1s done
+[2026-12-06T20:55:29.058Z] #9 sha256:5dfb4b9bbc0abfe40e775a308314fb93ec742890908f95660e69041d940d9728 20.25MB / 20.25MB 0.2s done
+[2026-12-06T20:55:29.058Z] #9 extracting sha256:7f175ecb4aec16f58caab168a3b44751c86cba01f05e4cc66b618a8fe3e6f7c7
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:7f175ecb4aec16f58caab168a3b44751c86cba01f05e4cc66b618a8fe3e6f7c7 0.1s done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:c57f9500efd55884217ce5c4eff9d51c96b86fdbb2c2c8d9472573e52f33225b
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:c57f9500efd55884217ce5c4eff9d51c96b86fdbb2c2c8d9472573e52f33225b done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:15c316802cf5c3cf4320e85a73f67b903364a6cc459445769d294c3c7cdf5007 done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:294d7581acec76bb5afaf68b7492deefd69065dd564ee81f5ffda7cbda699a70 done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:b087412f0732e4526aeca7fed15f7dfc458e114e9ac81705390f52119d85b943 done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:409c3fbf3b04f3111c7cc04c594031e36bedff3a262da6628eed92e15621cf2c done
+[2026-12-06T20:55:29.308Z] #9 extracting sha256:5dfb4b9bbc0abfe40e775a308314fb93ec742890908f95660e69041d940d9728 0.1s
+[2026-12-06T20:55:29.859Z] #9 extracting sha256:5dfb4b9bbc0abfe40e775a308314fb93ec742890908f95660e69041d940d9728 0.5s done
+[2026-12-06T20:55:29.860Z] #9 DONE 1.2s
+[2026-12-06T20:55:29.860Z]
+[2026-12-06T20:55:29.860Z] #10 [build 4/4] RUN npm ci --no-audit && node node_modules/vite/bin/vite.js build apps/web
+[2026-12-06T20:55:33.984Z] #10 4.692 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+[2026-12-06T20:55:33.984Z] #10 5.066
+[2026-12-06T20:55:33.984Z] #10 5.066 added 290 packages in 5s
+[2026-12-06T20:55:33.984Z] #10 5.066
+[2026-12-06T20:55:33.984Z] #10 5.066 90 packages are looking for funding
+[2026-12-06T20:55:33.984Z] #10 5.066   run `npm fund` for details
+[2026-12-06T20:55:33.984Z] #10 5.067 npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+[2026-12-06T20:55:33.984Z] #10 5.067 npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+[2026-12-06T20:55:33.984Z] #10 5.067 npm warn allow-scripts
+[2026-12-06T20:55:33.984Z] #10 5.067 npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+[2026-12-06T20:55:33.984Z] #10 5.069 npm notice
+[2026-12-06T20:55:33.984Z] #10 5.069 npm notice New major version of npm available! 11.16.0 -> 12.2.3
+[2026-12-06T20:55:33.984Z] #10 5.069 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T20:55:33.984Z] #10 5.069 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T20:55:33.984Z] #10 5.069 npm notice
+[2026-12-06T20:55:33.984Z] #10 5.334 vite v7.3.8 building client environment for production...
+[2026-12-06T20:55:34.235Z] #10 5.408 transforming...
+[2026-12-06T20:55:34.786Z] #10 5.940 node_modules/zod/v4/core/regexes.js (74:0): A comment
+[2026-12-06T20:55:34.786Z] #10 5.940
+[2026-12-06T20:55:34.786Z] #10 5.940 "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+[2026-12-06T20:55:34.786Z] #10 5.940  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+[2026-12-06T20:55:34.786Z] #10 5.940  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+[2026-12-06T20:55:34.786Z] #10 5.940
+[2026-12-06T20:55:34.786Z] #10 5.940 in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[2026-12-06T20:55:34.786Z] #10 5.966 node_modules/zod/v4/core/util.js (400:0): A comment
+[2026-12-06T20:55:34.786Z] #10 5.966
+[2026-12-06T20:55:34.786Z] #10 5.966 "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+[2026-12-06T20:55:34.786Z] #10 5.966
+[2026-12-06T20:55:34.786Z] #10 5.966 in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[2026-12-06T20:55:35.698Z] #10 6.734 ✓ 125 modules transformed.
+[2026-12-06T20:55:35.698Z] #10 6.939 rendering chunks...
+[2026-12-06T20:55:35.948Z] #10 6.947 computing gzip size...
+[2026-12-06T20:55:35.948Z] #10 6.959 dist/index.html                   0.45 kB │ gzip:  0.29 kB
+[2026-12-06T20:55:35.948Z] #10 6.959 dist/assets/index-e8pGxtek.css    4.91 kB │ gzip:  1.75 kB
+[2026-12-06T20:55:35.948Z] #10 6.959 dist/assets/index-CHm-u9yX.js   326.15 kB │ gzip: 99.48 kB
+[2026-12-06T20:55:35.948Z] #10 6.959 ✓ built in 1.60s
+[2026-12-06T20:55:35.948Z] #10 DONE 7.2s
+[2026-12-06T20:55:36.199Z]
+[2026-12-06T20:55:36.199Z] #11 [stage-1 2/4] COPY --from=build /opt/notifyqa/apps/web/dist /usr/share/nginx/html
+[2026-12-06T20:55:36.199Z] #11 DONE 0.0s
+[2026-12-06T20:55:36.199Z]
+[2026-12-06T20:55:36.199Z] #12 [stage-1 3/4] COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
+[2026-12-06T20:55:36.199Z] #12 DONE 0.0s
+[2026-12-06T20:55:36.199Z]
+[2026-12-06T20:55:36.199Z] #13 [stage-1 4/4] COPY apps/web/nginx-main.conf /etc/nginx/nginx.conf
+[2026-12-06T20:55:36.199Z] #13 DONE 0.0s
+[2026-12-06T20:55:36.199Z]
+[2026-12-06T20:55:36.199Z] #14 exporting to image
+[2026-12-06T20:55:36.199Z] #14 exporting layers
+[2026-12-06T20:55:36.199Z] #14 exporting layers 0.2s done
+[2026-12-06T20:55:36.199Z] #14 writing image sha256:29ca4913f083386f95833f3e6ccc9b120702b21655849335869d09d966500c7d done
+[2026-12-06T20:55:36.199Z] #14 naming to docker.io/library/unisabana-devops-javierjimenez-web:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a done
+[2026-12-06T20:55:36.199Z] #14 DONE 0.2s
+[2026-12-06T20:55:36.199Z] + docker build -f Dockerfile.services -t unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a .
+[2026-12-06T20:55:36.449Z] #0 building with "default" instance using docker driver
+[2026-12-06T20:55:36.449Z]
+[2026-12-06T20:55:36.450Z] #1 [internal] load build definition from Dockerfile.services
+[2026-12-06T20:55:36.450Z] #1 transferring dockerfile: 785B done
+[2026-12-06T20:55:36.450Z] #1 DONE 0.0s
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #2 [internal] load metadata for docker.io/library/node:24.18.0-bookworm-slim
+[2026-12-06T20:55:36.450Z] #2 DONE 0.1s
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #3 [internal] load .dockerignore
+[2026-12-06T20:55:36.450Z] #3 transferring context: 160B done
+[2026-12-06T20:55:36.450Z] #3 DONE 0.0s
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #4 [ 1/14] FROM docker.io/library/node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d
+[2026-12-06T20:55:36.450Z] #4 DONE 0.0s
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #5 [ 2/14] WORKDIR /opt/notifyqa
+[2026-12-06T20:55:36.450Z] #5 CACHED
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #6 [internal] load build context
+[2026-12-06T20:55:36.450Z] #6 transferring context: 1.62kB done
+[2026-12-06T20:55:36.450Z] #6 DONE 0.0s
+[2026-12-06T20:55:36.450Z]
+[2026-12-06T20:55:36.450Z] #7 [ 3/14] COPY package.json package-lock.json ./
+[2026-12-06T20:55:36.700Z] #7 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #8 [ 4/14] COPY apps/api/package.json apps/api/
+[2026-12-06T20:55:36.700Z] #8 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #9 [ 5/14] COPY apps/web/package.json apps/web/
+[2026-12-06T20:55:36.700Z] #9 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #10 [ 6/14] COPY apps/provider-simulator/package.json apps/provider-simulator/
+[2026-12-06T20:55:36.700Z] #10 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #11 [ 7/14] COPY packages/core/package.json packages/core/
+[2026-12-06T20:55:36.700Z] #11 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #12 [ 8/14] COPY packages/adapters/package.json packages/adapters/
+[2026-12-06T20:55:36.700Z] #12 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #13 [ 9/14] COPY packages/contracts/package.json packages/contracts/
+[2026-12-06T20:55:36.700Z] #13 DONE 0.0s
+[2026-12-06T20:55:36.700Z]
+[2026-12-06T20:55:36.700Z] #14 [10/14] RUN npm ci --omit=dev --no-audit
+[2026-12-06T20:55:39.186Z] #14 2.494
+[2026-12-06T20:55:39.186Z] #14 2.494 added 86 packages in 2s
+[2026-12-06T20:55:39.186Z] #14 2.495
+[2026-12-06T20:55:39.186Z] #14 2.495 29 packages are looking for funding
+[2026-12-06T20:55:39.186Z] #14 2.495   run `npm fund` for details
+[2026-12-06T20:55:39.186Z] #14 2.497 npm notice
+[2026-12-06T20:55:39.186Z] #14 2.497 npm notice New major version of npm available! 11.16.0 -> 12.2.3
+[2026-12-06T20:55:39.186Z] #14 2.497 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T20:55:39.186Z] #14 2.497 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T20:55:39.186Z] #14 2.497 npm notice
+[2026-12-06T20:55:39.186Z] #14 DONE 2.6s
+[2026-12-06T20:55:39.186Z]
+[2026-12-06T20:55:39.186Z] #15 [11/14] COPY apps/api/src apps/api/src
+[2026-12-06T20:55:39.186Z] #15 DONE 0.1s
+[2026-12-06T20:55:39.437Z]
+[2026-12-06T20:55:39.438Z] #16 [12/14] COPY apps/provider-simulator/src apps/provider-simulator/src
+[2026-12-06T20:55:39.438Z] #16 DONE 0.0s
+[2026-12-06T20:55:39.438Z]
+[2026-12-06T20:55:39.438Z] #17 [13/14] COPY packages packages
+[2026-12-06T20:55:39.438Z] #17 DONE 0.0s
+[2026-12-06T20:55:39.438Z]
+[2026-12-06T20:55:39.438Z] #18 [14/14] RUN mkdir data reports && chown node:node data reports
+[2026-12-06T20:55:39.439Z] #18 DONE 0.1s
+[2026-12-06T20:55:39.439Z]
+[2026-12-06T20:55:39.439Z] #19 exporting to image
+[2026-12-06T20:55:39.439Z] #19 exporting layers
+[2026-12-06T20:55:42.667Z] #19 exporting layers 2.9s done
+[2026-12-06T20:55:42.667Z] #19 writing image sha256:cc5b69931d7e156f7a2daab9cd34247565c73d6a8060c8b40cf1dff66a068614 done
+[2026-12-06T20:55:42.667Z] #19 naming to docker.io/library/unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a done
+[2026-12-06T20:55:42.667Z] #19 DONE 2.9s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Desplegar en Kubernetes)
+[Pipeline] sh
+[2026-12-06T20:55:42.991Z] + bash scripts/desplegar.sh
+[2026-12-06T20:55:43.542Z] Image: "unisabana-devops-javierjimenez-web:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a" with ID "sha256:29ca4913f083386f95833f3e6ccc9b120702b21655849335869d09d966500c7d" not yet present on node "unisabana-devops-javierjimenez-control-plane", loading...
+[2026-12-06T20:55:43.542Z] Image: "unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a" with ID "sha256:cc5b69931d7e156f7a2daab9cd34247565c73d6a8060c8b40cf1dff66a068614" not yet present on node "unisabana-devops-javierjimenez-control-plane", loading...
+[2026-12-06T20:55:53.421Z] ==> Linting deploy
+[2026-12-06T20:55:53.421Z] [INFO] Chart.yaml: icon is recommended
+[2026-12-06T20:55:53.421Z]
+[2026-12-06T20:55:53.421Z] 1 chart(s) linted, 0 chart(s) failed
+[2026-12-06T20:55:53.421Z] Release "unisabana-devops-javierjimenez" does not exist. Installing it now.
+[2026-12-06T20:56:05.519Z] NAME: unisabana-devops-javierjimenez
+[2026-12-06T20:56:05.519Z] LAST DEPLOYED: Sun Dec  6 20:55:52 2026
+[2026-12-06T20:56:05.519Z] NAMESPACE: unisabana-devops-javierjimenez
+[2026-12-06T20:56:05.519Z] STATUS: deployed
+[2026-12-06T20:56:05.519Z] REVISION: 1
+[2026-12-06T20:56:05.519Z] TEST SUITE: None
+[2026-12-06T20:56:08.747Z] NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                             SELECTOR
+[2026-12-06T20:56:08.747Z] deployment.apps/api         1/1     1            1           16s   api          unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=api
+[2026-12-06T20:56:08.747Z] deployment.apps/simulator   1/1     1            1           16s   simulator    unisabana-devops-javierjimenez-services:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=simulator
+[2026-12-06T20:56:08.747Z] deployment.apps/web         1/1     1            1           16s   web          unisabana-devops-javierjimenez-web:b5cc3df52ac66b1480ae4b1b82c1d2fcc4597d3a        app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=web
+[2026-12-06T20:56:08.747Z]
+[2026-12-06T20:56:08.747Z] NAME                                             READY   STATUS      RESTARTS   AGE   IP            NODE                                           NOMINATED NODE   READINESS GATES
+[2026-12-06T20:56:08.747Z] pod/api-864895786-7qf9j                          1/1     Running     0          16s   10.244.0.16   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+[2026-12-06T20:56:08.747Z] pod/simulator-658b49cf64-tnlsw                   1/1     Running     0          16s   10.244.0.15   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+[2026-12-06T20:56:08.747Z] pod/unisabana-devops-javierjimenez-smoke-95vls   0/1     Completed   0          8s    10.244.0.17   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+[2026-12-06T20:56:08.747Z] pod/web-7fdbcd9457-d6dds                         1/1     Running     0          16s   10.244.0.12   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+[2026-12-06T20:56:08.747Z]
+[2026-12-06T20:56:08.747Z] NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+[2026-12-06T20:56:08.747Z] service/api         ClusterIP   10.96.226.190   <none>        4300/TCP   16s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=api
+[2026-12-06T20:56:08.747Z] service/simulator   ClusterIP   10.96.49.199    <none>        4301/TCP   16s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=simulator
+[2026-12-06T20:56:08.747Z] service/web         ClusterIP   10.96.125.86    <none>        8080/TCP   16s   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=web
+[2026-12-06T20:56:08.747Z]
+[2026-12-06T20:56:08.748Z] NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+[2026-12-06T20:56:08.748Z] persistentvolumeclaim/api-data         Bound    pvc-eab56288-100a-4234-92e2-e2e12a8f878e   256Mi      RWO            standard       <unset>                 16s   Filesystem
+[2026-12-06T20:56:08.748Z] persistentvolumeclaim/simulator-data   Bound    pvc-57192b4f-5f79-4c98-9659-4b16b85aa0f8   256Mi      RWO            standard       <unset>                 16s   Filesystem
+[2026-12-06T20:56:08.748Z] OK http://web:8080/ 200
+[2026-12-06T20:56:08.748Z] OK http://web:8080/api/info 200
+[2026-12-06T20:56:08.748Z] OK http://api:4300/health/live 200
+[2026-12-06T20:56:08.748Z] OK http://simulator:4301/health/live 200
+[2026-12-06T20:56:08.748Z] OK http://simulator:4301/health/ready 200
+Post stage
+[Pipeline] archiveArtifacts
+[2026-12-06T20:56:08.769Z] Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

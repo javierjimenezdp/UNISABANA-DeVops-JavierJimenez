@@ -20,6 +20,18 @@ done
 crumb=$(api --cookie-jar "$cookies" "$jenkins/crumbIssuer/api/json" | jq -r '.crumbRequestField + ": " + .crumb')
 build=$(api "$job/api/json" | jq -r '.nextBuildNumber')
 api --cookie "$cookies" -H "$crumb" -X POST "$job/build"
+printf '%s\n' "$build" > .local/jenkins-build
+if [[ ${CAPTURAR_JENKINS_EN_EJECUCION:-false} == true ]]; then
+  for attempt in {1..30}; do
+    data=$(api "$job/$build/api/json" 2>/dev/null || true)
+    if [[ -n "$data" ]] && jq -e '.building' <<<"$data" >/dev/null; then
+      node scripts/capturar-laboratorio.mjs --en-ejecucion ||
+        echo 'No se pudo capturar Jenkins mientras se ejecutaba.'
+      break
+    fi
+    sleep 2
+  done
+fi
 result=null
 for attempt in {1..135}; do
   data=$(api "$job/$build/api/json" 2>/dev/null || true)
@@ -30,7 +42,6 @@ for attempt in {1..135}; do
   sleep 10
 done
 api "$job/$build/consoleText" > "$output/jenkins-consola.txt"
-printf '%s\n' "$build" > .local/jenkins-build
 for report in sonar-compute sonar-quality-gate sonar-measures sonar-issues sonar-hotspots; do
   if ! api "$job/$build/artifact/reports/ci/security/$report.json" > "$output/$report.json"; then
     rm -f "$output/$report.json"
