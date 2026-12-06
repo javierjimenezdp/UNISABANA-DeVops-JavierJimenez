@@ -29,5 +29,7 @@ if ! wait "$helm_pid"; then
 fi
 helm status "$LAB" --namespace "$LAB" > reports/cd/helm.txt
 kubectl --namespace "$LAB" get deployments,pods,services,pvc -o wide | tee reports/cd/kubernetes.txt
-kubectl --namespace "$LAB" logs "job/$LAB-smoke" | tee reports/cd/smoke.txt
+smoke_pod=$(kubectl --namespace "$LAB" get pods -l "batch.kubernetes.io/job-name=$LAB-smoke" \
+  --field-selector=status.phase=Succeeded -o jsonpath='{.items[0].metadata.name}')
+kubectl --namespace "$LAB" logs "$smoke_pod" | tee reports/cd/smoke.txt
 printf '%s\n' "$REVISION" > reports/cd/revision.txt

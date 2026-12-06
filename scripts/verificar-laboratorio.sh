@@ -47,7 +47,7 @@ if [[ $result != SUCCESS ]]; then
 fi
 
 kubectl --kubeconfig .local/kubeconfig -n "$lab" get deployments,pods,svc,pvc -o wide | tee "$output/kubernetes.txt"
-kubectl --kubeconfig .local/kubeconfig -n "$lab" logs "job/$lab-smoke" | tee "$output/smoke.txt"
+api "$job/$build/artifact/reports/cd/smoke.txt" | tee "$output/smoke.txt"
 monitoring=unisabana-monitoreo
 kubectl --kubeconfig .local/kubeconfig -n "$monitoring" get prometheusrules > "$output/reglas-kubernetes.txt"
 for attempt in {1..30}; do

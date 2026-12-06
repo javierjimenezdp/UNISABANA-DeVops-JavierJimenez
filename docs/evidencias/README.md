@@ -3,7 +3,7 @@
 | Criterio | Registro |
 | --- | --- |
 | GitHub Actions | [Ejecución inicial bloqueada por auditoría](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47694961866) · [Ejecución aprobada después de la corrección](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47695955978) · [CI de la revisión desplegada por Jenkins](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47698759991) |
-| Jenkins y Kubernetes | [Ejecución con despliegue aprobado](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47698765107) · [Consola completa de Jenkins](jenkins-consola.txt) · [Recursos desplegados](kubernetes.txt) · [Prueba de humo](smoke.txt) |
+| Jenkins y Kubernetes | [Verificación completa aprobada](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47699624432) · [Consola de Jenkins](jenkins-consola.txt) · [Recursos desplegados](kubernetes.txt) · [Prueba de humo](smoke.txt) |
 | Seguridad | [Informe de hallazgos y remediación](../informe-seguridad.md) |
 | Kubernetes local | [Estado de despliegues y volúmenes](kubernetes-local.txt) · [Prueba de humo](smoke-local.txt) · [Notificación aceptada por el simulador](notificacion-local.json) |
 | Prometheus | [Evaluación de las reglas](prometheus-reglas.json) |
@@ -17,6 +17,8 @@
 Jenkins #1 verificó CI para `cf63f59`, aprobó el Quality Gate y construyó las dos imágenes. Helm instaló los tres componentes en Kubernetes y la prueba de humo devolvió HTTP 200 en las cinco comprobaciones. Los registros de SonarQube se conservaron en JSON.
 
 ![Consola de Jenkins ejecutando el pipeline de entrega](jenkins-ci-cd.png)
+
+![Resultado exitoso de Jenkins y artefactos de la verificación](jenkins-resultado.png)
 
 ## Grafana local
 
