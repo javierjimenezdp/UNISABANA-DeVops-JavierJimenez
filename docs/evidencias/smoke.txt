@@ -1,0 +1,5 @@
+OK http://web:8080/ 200
+OK http://web:8080/api/info 200
+OK http://api:4300/health/live 200
+OK http://simulator:4301/health/live 200
+OK http://simulator:4301/health/ready 200

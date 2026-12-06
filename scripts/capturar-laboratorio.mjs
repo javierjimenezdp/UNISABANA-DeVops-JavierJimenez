@@ -9,7 +9,6 @@ const output = '.local/evidencia'
 const kubeconfig = ['--kubeconfig', '.local/kubeconfig']
 const jenkins = 'http://127.0.0.1:8088'
 const grafana = 'http://127.0.0.1:3000'
-const sonar = 'http://127.0.0.1:9000'
 
 const password = async (name) => (await readFile('.local/' + name, 'utf8')).trim()
 const build = await password('jenkins-build')
@@ -30,7 +29,8 @@ try {
   await page.goto(jenkins + '/job/' + project + '/' + build + '/console')
   await page.getByText('Finished: SUCCESS', { exact: false }).first().waitFor()
   await page.screenshot({ path: output + '/jenkins-ci-cd.png' })
-  await page.keyboard.press('End')
+  await page.goto(jenkins + '/job/' + project + '/' + build + '/')
+  await page.getByRole('link', { name: 'Console Output' }).waitFor()
   await page.screenshot({ path: output + '/jenkins-resultado.png' })
 
   await page.goto(grafana + '/login')
@@ -44,15 +44,6 @@ try {
   await page.getByText('Réplicas disponibles', { exact: true }).waitFor()
   await page.getByText(/api-[a-z0-9]+-[a-z0-9]+/).first().waitFor({ timeout: 90_000 })
   await page.screenshot({ path: output + '/grafana-dashboard.png' })
-
-  await page.goto(sonar + '/sessions/login')
-  await page.locator('input[name="login"],input[id="login"]').first().fill('admin')
-  await page.locator('input[type="password"]').fill(await password('sonar-admin'))
-  await page.getByRole('button', { name: /log in/i }).click()
-  await page.waitForURL((url) => url.pathname !== '/sessions/login')
-  await page.goto(sonar + '/dashboard?id=' + project)
-  await page.getByText(project, { exact: true }).first().waitFor()
-  await page.screenshot({ path: output + '/sonarqube.png' })
 } finally {
   await browser.close()
   forward.kill()

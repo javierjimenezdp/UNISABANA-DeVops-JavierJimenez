@@ -37,7 +37,7 @@ jobs:
           wait "$monitoring" || { tail -80 .local/evidencia/instalacion-monitoreo.txt; exit 1; }
       - name: Ejecutar Jenkins y verificar el despliegue
         run: bash scripts/verificar-laboratorio.sh
-      - name: Capturar Jenkins, Grafana y SonarQube
+      - name: Capturar Jenkins y Grafana
         run: |
           npm ci --no-audit
           npm exec -- playwright install chromium

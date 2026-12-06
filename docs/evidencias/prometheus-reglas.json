@@ -1,0 +1,70 @@
+{
+  "name": "unisabana-devops-javierjimenez",
+  "file": "/etc/prometheus/rules/prometheus-unisabana-monitoreo-kube-p-prometheus-rulefiles-0/unisabana-monitoreo-unisabana-monitoreo-kube-p-unisabana-devops-javierjimenez-53e79be5-a0c0-44cd-ab85-92c40d6848ab.yaml",
+  "rules": [
+    {
+      "state": "inactive",
+      "name": "AplicacionSinReplicasDisponibles",
+      "query": "kube_deployment_status_replicas_available{deployment=~\"api|simulator|web\",namespace=\"unisabana-devops-javierjimenez\"} < kube_deployment_spec_replicas{deployment=~\"api|simulator|web\",namespace=\"unisabana-devops-javierjimenez\"}",
+      "duration": 120,
+      "keepFiringFor": 0,
+      "labels": {
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "Revisar estado de pods, probes y eventos de {{ $labels.deployment }}.",
+        "summary": "Despliegue con réplicas no disponibles"
+      },
+      "alerts": [],
+      "health": "ok",
+      "evaluationTime": 0.000612522,
+      "lastEvaluation": "2026-12-06T20:38:52.264284147Z",
+      "type": "alerting"
+    },
+    {
+      "state": "firing",
+      "name": "AplicacionReiniciosFrecuentes",
+      "query": "increase(kube_pod_container_status_restarts_total{namespace=\"unisabana-devops-javierjimenez\"}[10m]) >= 3",
+      "duration": 60,
+      "keepFiringFor": 0,
+      "labels": {
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "Revisar logs previos y límites de recursos del pod {{ $labels.pod }}.",
+        "summary": "Contenedor con reinicios frecuentes"
+      },
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "AplicacionReiniciosFrecuentes",
+            "container": "api",
+            "endpoint": "http",
+            "instance": "10.244.0.8:8080",
+            "job": "kube-state-metrics",
+            "namespace": "unisabana-devops-javierjimenez",
+            "pod": "api-594574d68d-v7964",
+            "service": "unisabana-monitoreo-kube-state-metrics",
+            "severity": "warning",
+            "uid": "f57db15c-9d7e-444b-b0a7-7a6d24d96268"
+          },
+          "annotations": {
+            "description": "Revisar logs previos y límites de recursos del pod api-594574d68d-v7964.",
+            "summary": "Contenedor con reinicios frecuentes"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-06T20:37:22.263021145Z",
+          "value": "4.285714285714286e+00"
+        }
+      ],
+      "health": "ok",
+      "evaluationTime": 0.010525805,
+      "lastEvaluation": "2026-12-06T20:38:52.264923492Z",
+      "type": "alerting"
+    }
+  ],
+  "interval": 30,
+  "limit": 0,
+  "evaluationTime": 0.011203826,
+  "lastEvaluation": "2026-12-06T20:38:52.264252079Z"
+}

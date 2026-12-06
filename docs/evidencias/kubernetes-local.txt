@@ -1,0 +1,14 @@
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                             SELECTOR
+deployment.apps/api         1/1     1            1           4m16s   api          unisabana-devops-javierjimenez-services:630bdf0a6e2965c358347ed96411cdb28515dedf   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=api
+deployment.apps/simulator   1/1     1            1           4m16s   simulator    unisabana-devops-javierjimenez-services:630bdf0a6e2965c358347ed96411cdb28515dedf   app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=simulator
+deployment.apps/web         1/1     1            1           4m16s   web          unisabana-devops-javierjimenez-web:630bdf0a6e2965c358347ed96411cdb28515dedf        app.kubernetes.io/instance=unisabana-devops-javierjimenez,app.kubernetes.io/name=web
+
+NAME                                             READY   STATUS      RESTARTS   AGE   IP            NODE                                           NOMINATED NODE   READINESS GATES
+pod/api-666dd9dd77-4whb2                         1/1     Running     0          27s   10.244.0.21   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/simulator-54f89c4965-vpw7q                   1/1     Running     0          27s   10.244.0.22   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/unisabana-devops-javierjimenez-smoke-sbjjg   0/1     Completed   0          15s   10.244.0.23   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+pod/web-6fd4d7cdb4-pnfvh                         1/1     Running     0          29s   10.244.0.20   unisabana-devops-javierjimenez-control-plane   <none>           <none>
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/api-data         Bound    pvc-f496a0b6-4adf-4230-969e-f3d9b97040ed   256Mi      RWO            standard       <unset>                 4m17s   Filesystem
+persistentvolumeclaim/simulator-data   Bound    pvc-69e1463f-5707-4e17-9a1a-ed3b21787b80   256Mi      RWO            standard       <unset>                 4m17s   Filesystem
