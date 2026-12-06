@@ -1,0 +1,50 @@
+name: UNISABANA-DeVops-JavierJimenez · Verificación del laboratorio
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidencia:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.18.0'
+          cache: npm
+      - name: Preparar Kubernetes
+        run: |
+          mkdir -p .local/evidencia
+          curl -fsSL --retry 3 https://kind.sigs.k8s.io/dl/v0.29.0/kind-linux-amd64 -o .local/kind
+          chmod +x .local/kind
+          .local/kind create cluster --name unisabana-devops-javierjimenez --kubeconfig .local/kubeconfig --wait 3m
+      - name: Preparar Jenkins, SonarQube y monitoreo
+        run: |
+          pwsh -File scripts/instalar-monitoreo.ps1 > .local/evidencia/instalacion-monitoreo.txt 2>&1 &
+          monitoring=$!
+          docker compose -f jenkins/compose.yaml build > .local/evidencia/imagen-jenkins.txt 2>&1 &
+          image=$!
+          pwsh -File scripts/configurar-sonarqube.ps1
+          wait "$image"
+          docker compose -f jenkins/compose.yaml up -d --no-build
+          wait "$monitoring"
+      - name: Ejecutar Jenkins y verificar el despliegue
+        run: bash scripts/verificar-laboratorio.sh
+      - name: Capturar Jenkins, Grafana y SonarQube
+        run: |
+          npm ci --no-audit
+          npm exec -- playwright install chromium
+          node scripts/capturar-laboratorio.mjs
+      - name: Guardar las evidencias reales
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: UNISABANA-DeVops-JavierJimenez-evidencia
+          path: .local/evidencia/
