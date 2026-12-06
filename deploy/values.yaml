@@ -1,0 +1,39 @@
+imageTag: ""
+images:
+  web: unisabana-devops-javierjimenez-web
+  services: unisabana-devops-javierjimenez-services
+imagePullPolicy: Never
+storage:
+  size: 256Mi
+  className: ""
+components:
+  api:
+    port: 4300
+    image: services
+    health: /health
+    persistent: true
+    env:
+      APP_ENV: demo
+      LAB_MODE: "false"
+      NOTIFICATION_PROVIDER: http
+      NOTIFICATION_REPOSITORY: sqlite
+      PROVIDER_URL: http://simulator:4301
+      PROVIDER_SCOPE: kubernetes
+      SQLITE_PATH: /opt/notifyqa/data/notifications.sqlite
+  simulator:
+    port: 4301
+    image: services
+    health: /health
+    persistent: true
+    args:
+      - node
+      - --disable-warning=ExperimentalWarning
+      - --experimental-transform-types
+      - apps/provider-simulator/src/index.ts
+    env:
+      LAB_MODE: "false"
+      SIMULATOR_PORT: "4301"
+      SIMULATOR_DB: /opt/notifyqa/data/simulator.sqlite
+  web:
+    port: 8080
+    image: web

@@ -1,0 +1,126 @@
+{{- $root := . -}}
+{{- $tag := required "imageTag debe ser el SHA del commit aprobado" .Values.imageTag -}}
+{{- range $name, $component := .Values.components }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $root.Release.Name }}
+spec:
+  selector:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $root.Release.Name }}
+  ports:
+    - name: http
+      port: {{ $component.port }}
+      targetPort: http
+{{- if $component.persistent }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $name }}-data
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with $root.Values.storage.className }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ $root.Values.storage.size }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $root.Release.Name }}
+spec:
+  replicas: 1
+  {{- if $component.persistent }}
+  strategy:
+    type: Recreate
+  {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+      app.kubernetes.io/instance: {{ $root.Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $name }}
+        app.kubernetes.io/instance: {{ $root.Release.Name }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+        {{- if $component.persistent }}
+        fsGroup: 1000
+        {{- end }}
+      containers:
+        - name: {{ $name }}
+          image: {{ printf "%s:%s" (index $root.Values.images $component.image) $tag | quote }}
+          imagePullPolicy: {{ $root.Values.imagePullPolicy }}
+          {{- with $component.args }}
+          command: {{ toJson . }}
+          {{- end }}
+          {{- with $component.env }}
+          env:
+            {{- range $key, $value := . }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ $component.port }}
+          securityContext:
+            runAsUser: {{ if $component.persistent }}1000{{ else }}101{{ end }}
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: {{ if $component.health }}{{ $component.health }}/ready{{ else }}/{{ end }}
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: {{ if $component.health }}{{ $component.health }}/live{{ else }}/{{ end }}
+              port: http
+            periodSeconds: 10
+          volumeMounts:
+            {{- if $component.persistent }}
+            - name: data
+              mountPath: /opt/notifyqa/data
+            {{- else }}
+            - name: tmp
+              mountPath: /tmp
+            {{- end }}
+      volumes:
+        {{- if $component.persistent }}
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ $name }}-data
+        {{- else }}
+        - name: tmp
+          emptyDir: {}
+        {{- end }}
+{{- end }}

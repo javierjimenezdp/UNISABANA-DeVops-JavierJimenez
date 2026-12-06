@@ -1,0 +1,6 @@
+apiVersion: v2
+name: unisabana-devops-javierjimenez
+description: Aplicación web del laboratorio CI/CD de la Universidad de La Sabana
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

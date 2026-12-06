@@ -1,0 +1,30 @@
+name: unisabana-devops-javierjimenez
+services:
+  jenkins:
+    container_name: unisabana-devops-javierjimenez-jenkins
+    build:
+      context: ..
+      dockerfile: jenkins/Dockerfile
+    image: unisabana-devops-javierjimenez-jenkins:1
+    user: "0:0"
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+    ports:
+      - "127.0.0.1:8088:8080"
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    secrets:
+      - jenkins_password
+      - sonar_token
+    networks: [kind]
+secrets:
+  jenkins_password:
+    file: ../.local/jenkins-admin
+  sonar_token:
+    file: ../.local/sonar-token
+volumes:
+  jenkins-data:
+networks:
+  kind:
+    external: true

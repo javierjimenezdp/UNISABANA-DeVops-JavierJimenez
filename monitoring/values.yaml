@@ -1,0 +1,40 @@
+defaultRules:
+  create: false
+nodeExporter:
+  enabled: false
+alertmanager:
+  enabled: true
+grafana:
+  defaultDashboardsEnabled: false
+  sidecar:
+    datasources:
+      uid: prometheus
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    scrapeInterval: 15s
+additionalPrometheusRulesMap:
+  unisabana-devops-javierjimenez:
+    groups:
+      - name: unisabana-devops-javierjimenez
+        rules:
+          - alert: AplicacionSinReplicasDisponibles
+            expr: kube_deployment_status_replicas_available{namespace="unisabana-devops-javierjimenez",deployment=~"api|simulator|web"} < kube_deployment_spec_replicas{namespace="unisabana-devops-javierjimenez",deployment=~"api|simulator|web"}
+            for: 2m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Despliegue con réplicas no disponibles"
+              description: "Revisar estado de pods, probes y eventos de {{ $labels.deployment }}."
+          - alert: AplicacionReiniciosFrecuentes
+            expr: increase(kube_pod_container_status_restarts_total{namespace="unisabana-devops-javierjimenez"}[10m]) >= 3
+            for: 1m
+            labels:
+              severity: warning
+            annotations:
+              summary: "Contenedor con reinicios frecuentes"
+              description: "Revisar logs previos y límites de recursos del pod {{ $labels.pod }}."
