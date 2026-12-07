@@ -22,6 +22,7 @@ flowchart LR
 | --- | --- |
 | [Documento técnico](docs/documentacion-tecnica.md) | Flujo, justificación, operación y reflexión |
 | [Informe de seguridad](docs/informe-seguridad.md) | Resultados, hallazgos y acciones |
+| [Resultados del análisis de SonarQube](Evidencias-UNISABANA-DeVops-JavierJimenez/README.md#resultados-del-análisis-de-sonarqube) | Quality Gate, métricas y hotspot registrado |
 | [Evidencias](Evidencias-UNISABANA-DeVops-JavierJimenez/README.md) | Recorrido fotográfico, ejecuciones y monitoreo |
 | [Integración continua](.github/workflows/ci.yml) | Compilación, pruebas, cobertura y auditoría |
 | [Entrega continua](Jenkinsfile) | Validación de CI, SonarQube y publicación en Kubernetes |

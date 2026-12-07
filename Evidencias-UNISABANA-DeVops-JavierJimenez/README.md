@@ -10,8 +10,26 @@ Esta carpeta reúne el recorrido fotográfico, las capturas de las ejecuciones y
 | CI y CD | [Workflow de GitHub Actions](../.github/workflows/ci.yml) · [Jenkinsfile](../Jenkinsfile) · [Configuración de Jenkins](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/tree/main/jenkins) |
 | Despliegue en Kubernetes | [Chart Helm y configuración](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/tree/main/deploy) · [Plantillas de Kubernetes](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/tree/main/deploy/templates) |
 | Seguridad y monitoreo | [Configuración de SonarQube](../sonar-project.properties) · [Configuración de Prometheus y Grafana](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/tree/main/monitoring) |
+| Resultados del análisis de seguridad | [Resultados de SonarQube](#resultados-del-análisis-de-sonarqube) · [Captura](paso-a-paso/12-sonarqube-resultados.png) · [Informe de seguridad](../docs/informe-seguridad.md) |
 | Capturas y resultados | [Paso a paso con imágenes](#paso-a-paso-con-imágenes) · [Carpeta de capturas adicionales](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/tree/main/Evidencias-UNISABANA-DeVops-JavierJimenez/paso-a-paso) |
 | Informe y documentación | [Informe de seguridad](../docs/informe-seguridad.md) · [Documento técnico en Markdown](../docs/documentacion-tecnica.md) |
+
+## Resultados del análisis de SonarQube
+
+Jenkins ejecutó SonarQube Community Build 25.12 sobre la revisión `b5cc3df` y el **Quality Gate fue aprobado**. [Ejecución que produjo el análisis](https://github.com/javierjimenezdp/UNISABANA-DeVops-JavierJimenez/actions/runs/47700231391)
+
+| Indicador | Resultado |
+| --- | --- |
+| Vulnerabilidades detectadas | 0 |
+| Errores de fiabilidad | 0 |
+| Hotspots de seguridad por revisar | 1 |
+| Observaciones de mantenibilidad | 19 |
+| Cobertura del código analizado | 31,1 % |
+| Líneas duplicadas | 0,0 % |
+
+El hotspot está en la validación del correo del dominio. El informe recomienda comprobar el límite de longitud antes de aplicar la expresión regular y probar entradas límite. Snyk está configurado y requiere el secreto `SNYK_TOKEN` para ejecutar su análisis. [Quality Gate en JSON](sonar-quality-gate.json) · [Métricas en JSON](sonar-measures.json) · [Detalle del hotspot](sonar-hotspots.json) · [Informe con recomendaciones](../docs/informe-seguridad.md)
+
+![Resultados exportados de SonarQube con la puerta de calidad aprobada y el hotspot registrado](paso-a-paso/12-sonarqube-resultados.png)
 
 ## Paso a paso con imágenes
 
@@ -51,9 +69,7 @@ Helm desplegó la web, la API y el simulador. Los tres componentes alcanzaron un
 
 SonarQube devolvió `Quality Gate OK`, cero vulnerabilidades y un hotspot por revisar. El informe documenta los avisos de dependencias que bloqueaban CI, las actualizaciones aplicadas y las recomendaciones para el hotspot. Snyk quedó configurado y su ejecución requiere el secreto `SNYK_TOKEN`. [Configuración de SonarQube](../sonar-project.properties) · [Captura de la configuración](paso-a-paso/05-seguridad-configuracion.png) · [Captura del informe](paso-a-paso/09-informe-seguridad.png) · [Informe de seguridad](../docs/informe-seguridad.md) · [Quality Gate](sonar-quality-gate.json) · [Métricas](sonar-measures.json) · [Hotspots](sonar-hotspots.json) · [Auditoría inicial](npm-audit-inicial.json) · [Auditoría corregida](npm-audit-corregido.json)
 
-![Resumen visual de los resultados reales exportados por SonarQube](paso-a-paso/12-sonarqube-resultados.png)
-
-[Captura de los hallazgos y recomendaciones de seguridad](paso-a-paso/18-seguridad-recomendaciones.png)
+[Resultados completos de SonarQube](#resultados-del-análisis-de-sonarqube) · [Captura de los hallazgos y recomendaciones de seguridad](paso-a-paso/18-seguridad-recomendaciones.png)
 
 ### 6. Dashboard activo y alertas
 
