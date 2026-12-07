@@ -4,7 +4,7 @@
 
 Laboratorio CI/CD, seguridad y monitoreo de una aplicación web de notificaciones. El código reutiliza la interfaz React, la API TypeScript y el simulador de NotifyQA.
 
-**[Entrega de la Actividad 1 · Evidencias, rúbrica y paso a paso con imágenes](Evidencias-UNISABANA-DeVops-JavierJimenez)**
+**[Entrega de la Actividad 1 · Evidencias, rúbrica y paso a paso con imágenes](Evidencias-UNISABANA-DeVops-JavierJimenez/README.md)**
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
 | --- | --- |
 | [Documento técnico](docs/documentacion-tecnica.md) | Flujo, justificación, operación y reflexión |
 | [Informe de seguridad](docs/informe-seguridad.md) | Resultados, hallazgos y acciones |
-| [Evidencias](Evidencias-UNISABANA-DeVops-JavierJimenez) | Recorrido fotográfico, ejecuciones y monitoreo |
+| [Evidencias](Evidencias-UNISABANA-DeVops-JavierJimenez/README.md) | Recorrido fotográfico, ejecuciones y monitoreo |
 | [Integración continua](.github/workflows/ci.yml) | Compilación, pruebas, cobertura y auditoría |
 | [Entrega continua](Jenkinsfile) | Validación de CI, SonarQube y publicación en Kubernetes |
 | [Despliegue](deploy) | Chart Helm de la aplicación |

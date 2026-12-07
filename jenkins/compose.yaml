@@ -9,6 +9,7 @@ services:
     user: "0:0"
     environment:
       JAVA_OPTS: -Djenkins.install.runSetupWizard=false
+      GITHUB_ACTIONS_READ_TOKEN: ${GITHUB_ACTIONS_READ_TOKEN:-}
     ports:
       - "127.0.0.1:8088:8080"
     volumes:

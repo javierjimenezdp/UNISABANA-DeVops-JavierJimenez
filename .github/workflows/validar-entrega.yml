@@ -5,6 +5,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   evidencia:
@@ -26,6 +27,8 @@ jobs:
           chmod +x .local/kind
           .local/kind create cluster --name unisabana-devops-javierjimenez --kubeconfig .local/kubeconfig --wait 3m
       - name: Preparar Jenkins, SonarQube y monitoreo
+        env:
+          GITHUB_ACTIONS_READ_TOKEN: ${{ github.token }}
         run: |
           pwsh -File scripts/instalar-monitoreo.ps1 > .local/evidencia/instalacion-monitoreo.txt 2>&1 &
           monitoring=$!
